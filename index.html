@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="MultiAI — satu workspace untuk berbagai model AI.">
+  <title>MultiAI — AI Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass" id="sidebar">
+      <a class="brand" href="#" aria-label="MultiAI beranda">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>multi<span class="brand-accent">ai</span><small>YOUR AI WORKSPACE</small></span>
+      </a>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> AI Chat <span class="nav-count">1</span></button>
+        <button class="nav-item" data-view="compare"><span class="nav-icon">▤</span> Compare models</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▧</span> Prompt library</button>
+      </nav>
+      <div class="side-label recent-label">RECENT CHATS <button id="clearHistory">Clear</button></div>
+      <div class="history-list" id="historyList">
+        <button class="history-item active">✦ <span>Welcome to MultiAI</span></button>
+        <button class="history-item">◌ <span>Brainstorming project ideas</span></button>
+        <button class="history-item">◌ <span>Explain a tricky concept</span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="usage-card">
+          <div class="usage-top"><span>Workspace status</span><span class="online-dot">● Online</span></div>
+          <div class="usage-line"><span></span></div>
+          <small>Demo mode · No API connected</small>
+        </div>
+        <button class="profile" id="profileButton">
+          <span class="avatar">R</span><span><b>Raszx Studio</b><small>Personal workspace</small></span><span class="more">···</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageTitle">AI Chat</b></div>
+        <div class="top-actions">
+          <span class="mode-pill"><i></i> Demo workspace</span>
+          <button class="icon-btn" id="themeHint" aria-label="Tampilan">◐</button>
+          <button class="avatar top-avatar" aria-label="Profil">R</button>
+        </div>
+      </header>
+
+      <section class="content-view" id="chatView">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="sparkle">✦</span> YOUR CREATIVE AI SPACE</div>
+            <h1>One space.<br><em>Many perspectives.</em></h1>
+            <p class="welcome-copy">Pilih model, mulai percakapan, dan ubah ide jadi sesuatu yang nyata.</p>
+          </div>
+          <div class="date-chip"><span class="pulse"></span> Workspace ready</div>
+        </div>
+
+        <div class="model-strip">
+          <div class="section-kicker">CHOOSE YOUR MODEL <span>· 3 available in preview</span></div>
+          <div class="model-cards">
+            <button class="model-card selected" data-model="GPT-4o">
+              <span class="model-symbol openai">✳</span><span class="model-info"><b>GPT-4o</b><small>Versatile · Creative</small></span><span class="check">✓</span>
+            </button>
+            <button class="model-card" data-model="Claude">
+              <span class="model-symbol claude">✳</span><span class="model-info"><b>Claude</b><small>Writing · Reasoning</small></span><span class="check">✓</span>
+            </button>
+            <button class="model-card" data-model="Gemini">
+              <span class="model-symbol gemini">✦</span><span class="model-info"><b>Gemini</b><small>Research · Multimodal</small></span><span class="check">✓</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="chat-panel glass">
+            <div class="panel-heading"><div><span class="live-dot"></span><b id="activeModelName">GPT-4o</b><small> · Ready to assist</small></div><button class="subtle-btn" id="exportChat">↥ Export</button></div>
+            <div class="messages" id="messages" aria-live="polite">
+              <div class="assistant-message">
+                <div class="message-avatar">✦</div>
+                <div class="message-body"><div class="message-meta">MULTIAI <span>JUST NOW</span></div>
+                  <p>Halo! Selamat datang di <b>MultiAI</b>. ✨</p>
+                  <p>Aku bisa bantu brainstorming, menulis, belajar, coding, dan banyak hal lainnya. Pilih model favoritmu lalu mulai dari prompt di bawah.</p>
+                  <div class="suggestion-chips"><button data-prompt="Bantu aku mencari ide project website yang unik.">✧ Ide project</button><button data-prompt="Jelaskan konsep yang rumit dengan bahasa sederhana.">◈ Belajar sesuatu</button><button data-prompt="Bantu review dan rapikan kode JavaScript-ku.">⌘ Review kode</button></div>
+                </div>
+              </div>
+            </div>
+            <form class="composer" id="chatForm">
+              <textarea id="promptInput" rows="1" placeholder="Tulis pesan untuk MultiAI..." aria-label="Tulis pesan"></textarea>
+              <div class="composer-bottom"><div class="composer-tools"><button type="button" class="tool-btn" id="attachButton" title="Lampiran">＋ <span>Attach</span></button><span class="composer-note">AI can make mistakes. Check important info.</span></div><button class="send-btn" id="sendButton" type="submit" aria-label="Kirim pesan">↑</button></div>
+            </form>
+          </section>
+
+          <aside class="right-rail">
+            <section class="quick-card glass">
+              <div class="rail-title"><span>✧</span> QUICK START <span class="rail-more">•••</span></div>
+              <h3>What’s on<br>your mind?</h3>
+              <p>Mulai lebih cepat dengan template prompt pilihan.</p>
+              <button class="quick-link" data-prompt="Buatkan roadmap belajar web development selama 30 hari."><span class="quick-icon purple">⌘</span><span><b>Build a roadmap</b><small>Plan your next big thing</small></span><span>↗</span></button>
+              <button class="quick-link" data-prompt="Bantu aku menulis konten yang menarik untuk media sosial."><span class="quick-icon blue">✎</span><span><b>Create content</b><small>Turn thoughts into words</small></span><span>↗</span></button>
+              <button class="quick-link" data-prompt="Berikan 5 ide kreatif untuk menyelesaikan masalah ini: "><span class="quick-icon orange">✳</span><span><b>Explore ideas</b><small>Think outside the box</small></span><span>↗</span></button>
+            </section>
+            <section class="insight-card glass">
+              <div class="rail-title">MODEL SNAPSHOT <span class="sparkle">✦</span></div>
+              <div class="snapshot-number">03 <small>models</small></div>
+              <div class="snapshot-bars"><span></span><span></span><span></span></div>
+              <p>Switch between different AI perspectives in one workspace.</p>
+            </section>
+            <section class="tip-card">
+              <span class="tip-icon">✧</span><div><b>Pro tip</b><p>Berikan konteks dan tujuan yang jelas agar jawaban AI lebih relevan.</p></div>
+            </section>
+          </aside>
+        </div>
+        <footer class="footer"><span>© 2026 MULTIAI</span><span>Designed for curious minds <i>✦</i></span><a href="README.md">About this project ↗</a></footer>
+      </section>
+
+      <section class="content-view alternate-view hidden" id="compareView">
+        <div class="eyebrow"><span class="sparkle">✦</span> MULTI-PERSPECTIVE</div><h1>Compare <em>models.</em></h1>
+        <p class="welcome-copy">Kirim satu prompt dan lihat bagaimana tiap model menanggapinya.</p>
+        <div class="compare-box glass"><textarea id="comparePrompt" rows="3" placeholder="Contoh: Berikan 3 ide aplikasi yang berguna untuk pelajar..."></textarea><button class="primary-btn" id="compareButton">Compare responses <span>→</span></button></div>
+        <div class="compare-results" id="compareResults"><div class="empty-state">Jawaban perbandingan akan muncul di sini.</div></div>
+      </section>
+
+      <section class="content-view alternate-view hidden" id="libraryView">
+        <div class="eyebrow"><span class="sparkle">✦</span> YOUR PROMPT COLLECTION</div><h1>Prompt <em>library.</em></h1>
+        <p class="welcome-copy">Template sederhana untuk memulai percakapan lebih cepat.</p>
+        <div class="library-grid">
+          <button class="library-card glass" data-prompt="Bertindaklah sebagai mentor. Bantu aku memahami [topik] dari dasar, dengan contoh sederhana dan latihan."><span>◈ LEARNING</span><b>Learn anything</b><small>Pelajari topik baru langkah demi langkah.</small><i>Use prompt ↗</i></button>
+          <button class="library-card glass" data-prompt="Bertindaklah sebagai creative strategist. Berikan 10 ide kreatif tentang [topik] beserta alasan dan langkah awal."><span>✧ CREATIVITY</span><b>Creative brainstorm</b><small>Temukan ide segar dan sudut pandang baru.</small><i>Use prompt ↗</i></button>
+          <button class="library-card glass" data-prompt="Review kode berikut. Cari bug, jelaskan penyebabnya, lalu berikan versi yang lebih rapi: [tempel kode]."><span>⌘ DEVELOPMENT</span><b>Code reviewer</b><small>Review kode dan tingkatkan kualitasnya.</small><i>Use prompt ↗</i></button>
+          <button class="library-card glass" data-prompt="Bantu aku menyusun rencana proyek [nama proyek] yang berisi tujuan, fitur utama, timeline, dan risiko."><span>▤ PLANNING</span><b>Project planner</b><small>Ubah ide menjadi rencana yang terstruktur.</small><i>Use prompt ↗</i></button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
